@@ -20,13 +20,26 @@ public static class SimplificarGalaxia
             if (g == null) continue;
             var systems = g.GetComponentsInChildren<ParticleSystem>(true);
             bool changed = false;
+            bool atualizarFundo = !SessionState.GetBool("GalaxiaFundoV3", false);
             foreach (var ps in systems) {
                 if (ps.gameObject == g.gameObject) continue;
                 int n = GalaxiaEspiral.Limite(ps.name);
+                if (ps.name == "Estrelas distantes" && atualizarFundo) {
+                    var m = ps.main;
+                    m.maxParticles = 900;
+                    m.startSize = new ParticleSystem.MinMaxCurve(.025f,.075f);
+                    m.startColor = new ParticleSystem.MinMaxGradient(new Color(.65f,.75f,1f,.65f), Color.white);
+                    m.startSpeed = 0f;
+                    m.startLifetime = 3600f;
+                    m.gravityModifier = 0f;
+                    changed = true;
+                    continue;
+                }
                 if (n == 0) { Object.DestroyImmediate(ps.gameObject); changed = true; }
                 else if (ps.main.maxParticles != n && !SessionState.GetBool("GalaxiaDensidadeV2", false)) { var m = ps.main; m.maxParticles = n; changed = true; }
             }
             SessionState.SetBool("GalaxiaDensidadeV2", true);
+            SessionState.SetBool("GalaxiaFundoV3", true);
             if (!changed) continue;
             var disk = g.transform.Find("Inclinacao/Disco em orbita");
             if (disk != null) {

@@ -38,7 +38,8 @@ public class GalaxiaEspiral : MonoBehaviour
             if (limite == 0) { ps.gameObject.SetActive(false); continue; }
         }
         var fundo = transform.Find("Espaco");
-        Sistema(fundo,"Estrelas distantes",750,()=>Fundo(13,8,13),estrela,C("6E8ECF",.24f),C("E8F4FF",.82f),.013f,.060f,-30);
+        if (fundo != null && camera != null) fundo.rotation = camera.transform.rotation;
+        Sistema(fundo,"Estrelas distantes",750,()=>Fundo(camera != null ? camera.orthographicSize * camera.aspect * 1.05f : 16f, 9f, 13f),estrela,C("6E8ECF",.24f),C("E8F4FF",.82f),.013f,.060f,-30);
         var eixo = transform.Find("Inclinacao");
         eixo.localRotation = Quaternion.AngleAxis(inclinacao,Vector3.right);
         disco = eixo.Find("Disco em orbita");
@@ -55,7 +56,7 @@ public class GalaxiaEspiral : MonoBehaviour
     }
     public static int Limite(string nome) {
         switch(nome) {
-            case "Estrelas distantes": return 600;
+            case "Estrelas distantes": return 900;
             case "Gas espiral azul": return 8000;
             case "Estrelas dos bracos": return 13000;
             case "Bojo dourado": return 2200;
