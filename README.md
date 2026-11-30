@@ -1,3 +1,3 @@
 # Galaxia espiral
 
-Unity 6000.5.5f1 / URP. Abra Assets/Scenes/SampleScene.unity e pressione Play. A simulacao usa Particle Systems, texturas procedurais e shader URP. A referencia visual e uma galaxia fotografica com nucleo branco-dourado, bracos azuis compactos, poeira marrom e inclinacao de 60 graus. Ajuste densidade, inclinacao e velocidade no Inspector. O disco gira em conjunto para preservar os bracos. Nao testado no Editor neste ambiente.
+Abra SampleScene na Unity 6000.5.5f1. Os 18 emissores estao salvos na Hierarchy. Edite Main (Start Color, Start Size, Max Particles, Lifetime), Renderer e materiais antes de Play. O script distribui as particulas em espiral ao iniciar e gira o disco. Shape e Emission estao desativados por padrao para permitir a distribuicao matematica inicial. A quantidade inicial usa Max Particles e densidade. Nao testado no Editor.
