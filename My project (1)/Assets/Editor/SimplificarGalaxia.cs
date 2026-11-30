@@ -20,7 +20,7 @@ public static class SimplificarGalaxia
             if (g == null) continue;
             var systems = g.GetComponentsInChildren<ParticleSystem>(true);
             bool changed = false;
-            bool atualizarDisco = !SessionState.GetBool("GalaxiaDiscoV4", false);
+            bool atualizarDisco = !SessionState.GetBool("GalaxiaDiscoV5", false);
             bool atualizarFundo = !SessionState.GetBool("GalaxiaFundoV3", false);
             foreach (var ps in systems) {
                 if (ps.gameObject == g.gameObject) continue;
@@ -40,8 +40,8 @@ public static class SimplificarGalaxia
                     var m = ps.main;
                     m.maxParticles = n;
                     if (ps.name == "Gas espiral azul") {
-                        m.startSize = new ParticleSystem.MinMaxCurve(.48f,1.05f);
-                        m.startColor = new ParticleSystem.MinMaxGradient(new Color(.13f,.28f,.55f,.035f),new Color(.35f,.55f,.9f,.10f));
+                        m.startSize = new ParticleSystem.MinMaxCurve(.32f,.9f);
+                        m.startColor = new ParticleSystem.MinMaxGradient(new Color(.6037736f,.28952798f,.16803133f,.028f),new Color(0f,.20411676f,.5283019f,.11f));
                     }
                     changed = true;
                     continue;
@@ -51,7 +51,7 @@ public static class SimplificarGalaxia
             }
             SessionState.SetBool("GalaxiaDensidadeV2", true);
             SessionState.SetBool("GalaxiaFundoV3", true);
-            SessionState.SetBool("GalaxiaDiscoV4", true);
+            SessionState.SetBool("GalaxiaDiscoV5", true);
             if (!changed) continue;
             var disk = g.transform.Find("Inclinacao/Disco em orbita");
             if (disk != null) {
