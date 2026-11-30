@@ -6,7 +6,8 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(ParticleSystem))]
 public class GalaxiaEspiral : MonoBehaviour
 {
-    [Range(0f, 0.2f)] public float velocidadeAngular = .027f;
+    [Range(0f, 0.5f)] public float velocidadeAngular = .12f;
+    [Range(.2f, 1f)] public float tamanhoGalaxia = .65f;
     [Range(0f, 85f)] public float inclinacao = 60f;
     [Range(0f, 360f)] public float angulo = 18f;
     [Range(.1f, 1f)] public float densidade = 1f;
@@ -24,7 +25,7 @@ public class GalaxiaEspiral : MonoBehaviour
         {
             camera.transform.SetPositionAndRotation(transform.position + new Vector3(0,0,-24), Quaternion.identity);
             camera.orthographic = true;
-            camera.orthographicSize = 7.5f;
+            camera.orthographicSize = 8.5f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(.003f,.004f,.012f,1);
             camera.allowHDR = false;
@@ -38,6 +39,8 @@ public class GalaxiaEspiral : MonoBehaviour
         var eixo = transform.Find("Inclinacao");
         eixo.localRotation = Quaternion.AngleAxis(angulo,Vector3.forward)*Quaternion.AngleAxis(inclinacao,Vector3.right);
         disco = eixo.Find("Disco em orbita");
+        disco.localScale = Vector3.one * tamanhoGalaxia;
+        if (velocidadeAngular < .05f) velocidadeAngular = .12f;
         var g = disco.Find("01 - Disco e gas");
         Sistema(g,"Halo azul profundo",2500,()=>Disco(8.1f,3.2f,.14f),suave,C("17294F",.026f),C("527FCB",.11f),.70f,1.72f,-20);
         Sistema(g,"Disco continuo de gas",6200,()=>Disco(7.8f,2.7f,.10f),suave,C("303A60",.028f),C("A1AFCB",.115f),.36f,1.08f,-19);
@@ -78,6 +81,10 @@ public class GalaxiaEspiral : MonoBehaviour
         var ps = child.GetComponent<ParticleSystem>();
         if (ps == null) return;
         ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = ps.main;
+        main.simulationSpace = ParticleSystemSimulationSpace.Local;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
         quantidade = Mathf.Max(1, Mathf.RoundToInt(ps.main.maxParticles * densidade));
         ps.Play(false);
         for (int i=0;i<quantidade;i++) {
