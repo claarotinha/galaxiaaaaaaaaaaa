@@ -24,8 +24,9 @@ public static class SimplificarGalaxia
                 if (ps.gameObject == g.gameObject) continue;
                 int n = GalaxiaEspiral.Limite(ps.name);
                 if (n == 0) { Object.DestroyImmediate(ps.gameObject); changed = true; }
-                else if (ps.main.maxParticles > n) { var m = ps.main; m.maxParticles = n; changed = true; }
+                else if (ps.main.maxParticles != n && !SessionState.GetBool("GalaxiaDensidadeV2", false)) { var m = ps.main; m.maxParticles = n; changed = true; }
             }
+            SessionState.SetBool("GalaxiaDensidadeV2", true);
             if (!changed) continue;
             var disk = g.transform.Find("Inclinacao/Disco em orbita");
             if (disk != null) {

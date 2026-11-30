@@ -55,11 +55,11 @@ public class GalaxiaEspiral : MonoBehaviour
     }
     public static int Limite(string nome) {
         switch(nome) {
-            case "Estrelas distantes": return 350;
-            case "Gas espiral azul": return 2200;
-            case "Estrelas dos bracos": return 4000;
-            case "Bojo dourado": return 700;
-            case "Centro branco luminoso": return 350;
+            case "Estrelas distantes": return 600;
+            case "Gas espiral azul": return 8000;
+            case "Estrelas dos bracos": return 13000;
+            case "Bojo dourado": return 2200;
+            case "Centro branco luminoso": return 1200;
             default: return 0;
         }
     }
@@ -87,7 +87,7 @@ public class GalaxiaEspiral : MonoBehaviour
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
         main.scalingMode = ParticleSystemScalingMode.Hierarchy;
         main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
-        quantidade = Mathf.Max(1, Mathf.RoundToInt(Mathf.Min(ps.main.maxParticles, Limite(nome)) * densidade));
+        quantidade = Mathf.Max(1, Mathf.RoundToInt(ps.main.maxParticles * densidade));
         ps.Play(false);
         for (int i=0;i<quantidade;i++) {
             var ep = new ParticleSystem.EmitParams { position = ponto(), applyShapeToPosition = ps.shape.enabled };
