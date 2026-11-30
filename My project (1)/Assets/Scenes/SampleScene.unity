@@ -499,7 +499,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -5217,15 +5217,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9156e149fde34759a2d5b8f6cc031092, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  bracos: 3
-  raio: 5.2
-  voltas: 4.7
-  dispersao: 0.34
-  estrelas: 5500
-  gas: 2600
-  nucleo: 900
-  velocidadeAngular: 0.13
-  inclinacao: 0.16
+  velocidadeAngular: 0.027
+  inclinacao: 55
+  angulo: 26
+  densidade: 1
 --- !u!4 &507899101
 Transform:
   m_ObjectHideFlags: 0
