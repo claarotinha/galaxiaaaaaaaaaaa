@@ -5218,8 +5218,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   velocidadeAngular: 0.027
-  inclinacao: 55
-  angulo: 26
+  inclinacao: 60
+  angulo: 18
   densidade: 1
 --- !u!4 &507899101
 Transform:
